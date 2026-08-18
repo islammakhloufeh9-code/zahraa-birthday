@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Zahraa ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div id="background">
+        <div id="stars"></div>
+        <div id="floatingHearts"></div>
+    </div>
+
+
+    <!-- =========================================
+         BACKGROUND MUSIC
+    ========================================== -->
+
+    <audio
+        id="backgroundMusic"
+        src="sadki-joyeux-anniversaire-complet-official-music-video_YTfrDF13.mp3"
+        loop>
+    </audio>
+
+
+    <!-- =========================================
+         MUSIC BUTTON
+    ========================================== -->
+
+    <button
+        id="musicButton"
+        onclick="toggleMusic()"
+        aria-label="Play or pause music">
+        🎵
+    </button>
+
+
+    <!-- =========================================
+         LANGUAGE SCREEN
+    ========================================== -->
+
+    <section id="languageScreen" class="screen active">
+
+        <div class="center-content">
+
+            <div class="glowing-heart">♥</div>
+
+            <p class="eyebrow">
+                A little something for you
+            </p>
+
+            <h1>
+                Before we begin...
+            </h1>
+
+            <p class="arabic-preview">
+                قبل ما نبدأ...
+            </p>
+
+            <p class="muted">
+                Choose your language
+            </p>
+
+            <div class="language-buttons">
+
+                <button onclick="selectLanguage('en')">
+                    🇬🇧 English
+                </button>
+
+                <button onclick="selectLanguage('ar')">
+                    🇩🇿 العربية
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         INTRO
+    ========================================== -->
+
+    <section id="introScreen" class="screen hidden">
+
+        <div class="center-content">
+
+            <p id="introSmall" class="eyebrow"></p>
+
+            <h1 id="introTitle"></h1>
+
+            <p id="introText" class="large-text"></p>
+
+            <button
+                id="introButton"
+                class="main-button"
+                onclick="startExperience()">
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         STORY
+    ========================================== -->
+
+    <section id="storyScreen" class="screen hidden">
+
+        <div class="content-box">
+
+            <p id="storyLabel" class="eyebrow"></p>
+
+            <div class="story-date">
+                <span id="storyDate"></span>
+            </div>
+
+            <h2 id="storyTitle"></h2>
+
+            <p id="storyText"></p>
+
+            <div class="story-progress">
+                <span id="storyProgress"></span>
+            </div>
+
+            <button
+                class="main-button"
+                onclick="nextStory()"
+                id="storyButton">
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         THINGS I LOVE
+    ========================================== -->
+
+    <section id="loveScreen" class="screen hidden">
+
+        <div class="content-box wide">
+
+            <p id="loveLabel" class="eyebrow"></p>
+
+            <h2 id="loveTitle"></h2>
+
+            <p id="loveSubtitle" class="muted"></p>
+
+            <div id="loveCards" class="love-grid">
+
+                <button
+                    class="love-card"
+                    onclick="openLoveCard(0)">
+                    <span>01</span>
+                    <strong>❤️</strong>
+                </button>
+
+                <button
+                    class="love-card"
+                    onclick="openLoveCard(1)">
+                    <span>02</span>
+                    <strong>✨</strong>
+                </button>
+
+                <button
+                    class="love-card"
+                    onclick="openLoveCard(2)">
+                    <span>03</span>
+                    <strong>🌸</strong>
+                </button>
+
+                <button
+                    class="love-card"
+                    onclick="openLoveCard(3)">
+                    <span>04</span>
+                    <strong>🥰</strong>
+                </button>
+
+                <button
+                    class="love-card"
+                    onclick="openLoveCard(4)">
+                    <span>05</span>
+                    <strong>🫶</strong>
+                </button>
+
+            </div>
+
+            <p id="cardsOpened" class="cards-counter"></p>
+
+            <button
+                id="loveContinue"
+                class="main-button disabled"
+                onclick="goToFinalSection()"
+                disabled>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         LOVE CARD MODAL
+    ========================================== -->
+
+    <div id="loveModal" class="modal hidden">
+
+        <div class="modal-box">
+
+            <button
+                class="close-button"
+                onclick="closeLoveCard()">
+                ×
+            </button>
+
+            <div id="modalIcon" class="modal-icon"></div>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalText"></p>
+
+            <button
+                class="main-button"
+                onclick="closeLoveCard()"
+                id="modalButton">
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         FINAL SECTION
+    ========================================== -->
+
+    <section id="finalScreen" class="screen hidden">
+
+        <div class="center-content">
+
+            <div class="moon">🌙</div>
+
+            <p id="finalLabel" class="eyebrow"></p>
+
+            <h1 id="finalTitle"></h1>
+
+            <p id="finalText" class="large-text"></p>
+
+            <button
+                class="main-button"
+                onclick="startBirthday()"
+                id="birthdayButton">
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         BIRTHDAY COUNTDOWN
+    ========================================== -->
+
+    <section id="countdownScreen" class="screen hidden">
+
+        <div class="center-content">
+
+            <p id="countdownLabel" class="eyebrow"></p>
+
+            <div id="countdownNumber">
+                3
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         BIRTHDAY
+    ========================================== -->
+
+    <section id="birthdayScreen" class="screen hidden">
+
+        <div id="confetti"></div>
+
+        <div class="center-content birthday-content">
+
+            <div class="birthday-heart">
+                ❤️
+            </div>
+
+            <p id="birthdaySmall" class="eyebrow"></p>
+
+            <h1 id="birthdayTitle">
+                HAPPY BIRTHDAY
+            </h1>
+
+            <h2 id="birthdayName">
+                Zahraa ❤️
+            </h2>
+
+            <p id="birthdayMessage"></p>
+
+            <button
+                class="main-button"
+                onclick="showLetter()"
+                id="letterButton">
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FINAL LETTER
+    ========================================== -->
+
+    <section id="letterScreen" class="screen hidden">
+
+        <div class="letter-container">
+
+            <div class="letter-paper">
+
+                <p id="letterGreeting" class="letter-greeting"></p>
+
+                <div id="letterText" class="letter-text"></div>
+
+                <div class="letter-signature">
+
+                    <p id="letterEnding"></p>
+
+                    <strong>
+                        ❤️
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
